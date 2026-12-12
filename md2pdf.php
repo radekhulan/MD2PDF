@@ -690,6 +690,13 @@ function mdToHtml(string $md): array
             continue;
         }
 
+        // Ruční zlom stránky: <!-- pagebreak -->
+        if (preg_match('~^<!--\s*pagebreak\s*-->$~i', $trim)) {
+            $flushPara(); $flushList(); $flushBq(); $flushTable();
+            $html .= "<div class=\"pb\"></div>\n";
+            continue;
+        }
+
         // Direktiva šířek sloupců pro NÁSLEDUJÍCÍ tabulku: <!-- cols: 5 40 10 10 10 15 -->
         // Hodnoty jsou relativní váhy (nemusí dávat 100), oddělené mezerou/čárkou.
         if (preg_match('~^<!--\s*cols\s*:\s*([0-9.,\s]+?)\s*-->$~', $trim, $mCols)) {
@@ -1101,6 +1108,7 @@ h1 {
   border-bottom: 2px solid {$T['heading_rule']};
 }
 h1.pb, h2.pb { page-break-before: always; }
+div.pb { page-break-before: always; break-before: page; height: 0; margin: 0; padding: 0; }
 h2 {
   font-size: 15pt; margin: 8mm 0 3mm 0; padding-bottom: 1.5mm;
   border-bottom: 0.6pt solid {$T['border']};
@@ -1690,7 +1698,7 @@ HTML;
         . '.fig img{ box-sizing:border-box; max-width:100%; }'
         // nadpisy začínající čerstvou stranu (zlom .pb, první za obsahem,
         // nebo úplně první v těle) → bez horního marginu, ať sedí konzistentně
-        . 'h1.pb, h2.pb,'
+        . 'h1.pb, h2.pb, div.pb + h1, div.pb + h2,'
         . '.toc + h1, .toc + h2,'
         . 'body > h1:first-child, body > h2:first-child{ margin-top:0; padding-top:0; }';
     $mkDoc = function (string $extraCss, string $inner) use ($css, $fontFace): string {
@@ -2618,7 +2626,7 @@ HTML;
         . combineTocCss()
         . '.fig svg{ max-width:100%; height:auto; }'
         . '.fig img{ box-sizing:border-box; max-width:100%; }'
-        . 'h1.pb, h2.pb,'
+        . 'h1.pb, h2.pb, div.pb + h1, div.pb + h2,'
         . '.toc + h1, .toc + h2,'
         . 'body > h1:first-child, body > h2:first-child{ margin-top:0; padding-top:0; }';
     $mkDoc = function (string $extraCss, string $inner) use ($css, $fontFace): string {

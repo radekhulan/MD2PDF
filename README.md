@@ -28,7 +28,7 @@
 - **Mermaid diagramy** — renderer `chrome` vkládá ostré **vektorové SVG**, renderer `mpdf` PNG přes [mermaid-cli](https://github.com/mermaid-js/mermaid-cli).
 - **Auto-fit** širokých code-bloků (ASCII diagramy) a tabulek; dlouhé tokeny (DNS/base64) se zalomí.
 - **Embedované volné fonty** (Source Sans 3 + Cascadia Mono + DejaVu záloha) → PDF vypadá všude stejně a je legálně přenositelné.
-- **Stránkové zlomy** — každá `# H1` i `## H2` kapitola začíná na nové straně (H2 zlom lze vypnout zvlášť přes `h2_page_break`).
+- **Stránkové zlomy** — každá `# H1` i `## H2` kapitola začíná na nové straně (H2 zlom lze vypnout zvlášť přes `h2_page_break`). Ruční zlom kdekoliv v textu vloží samostatný řádek `<!-- pagebreak -->`.
 - **Combine režim** — sloučení mnoha `.md` do **jednoho** PDF (vícekapitolový manuál): jedna titulka, jeden průběžný obsah (kapitoly H1 + sekce H2), pořadí z `INDEX.md`, cross-chapter `.md` odkazy jako klikací interní kotvy.
 
 ## Požadavky
@@ -313,7 +313,7 @@ Radek Hulán — [https://mywebdesign.cz/](https://mywebdesign.cz/)
 - **Mermaid diagrams** — the `chrome` renderer embeds crisp **vector SVG**, the `mpdf` renderer PNG via [mermaid-cli](https://github.com/mermaid-js/mermaid-cli).
 - **Auto-fit** of wide code blocks (ASCII diagrams) and tables; long tokens (DNS/base64) wrap.
 - **Embedded free fonts** (Source Sans 3 + Cascadia Mono + DejaVu fallback) → PDF looks the same everywhere and is legally redistributable.
-- **Page breaks** — every `# H1` and `## H2` chapter starts on a new page (the H2 break can be disabled separately via `h2_page_break`).
+- **Page breaks** — every `# H1` and `## H2` chapter starts on a new page (the H2 break can be disabled separately via `h2_page_break`). A standalone `<!-- pagebreak -->` line forces a manual page break anywhere.
 - **Combine mode** — merge many `.md` files into a **single** PDF (multi-chapter manual): one cover, one continuous TOC (H1 chapters + H2 sections), order from `INDEX.md`, cross-chapter `.md` links as clickable internal anchors.
 
 ## Requirements
